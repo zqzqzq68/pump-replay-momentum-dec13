@@ -8,31 +8,31 @@ const SOL = 1_000_000_000;
 // ---- strategy parameters (slots are ~0.4s on Solana) ----
 const P = {
   minRealSol: 1.0, // curve must already hold this much real SOL
-  maxRealSol: 70.0, // avoid late, nearly-graduated curves
+  maxRealSol: 30.0, // avoid late, nearly-graduated curves
   minAgeSlots: 60,
-  maxAgeSlots: 3000,
-  momShortSlots: 75, // ~30 seconds: burst detection
-  momLongSlots: 3000, // ~20 minutes
-  minMomShort: 0.25,
-  maxMomShort: 3.0,
-  minMomLong: -0.2,
-  minBuyShare: 0.58,
-  minRecentTrades: 20,
+  maxAgeSlots: 24000,
+  momShortSlots: 300, // ~2 minutes
+  momLongSlots: 750, // ~5 minutes
+  minMomShort: 0.03,
+  maxMomShort: 0.3,
+  minMomLong: 0.05,
+  minBuyShare: 0.5,
+  minRecentTrades: 30,
   minUsers: 10,
-  flowSlots: 300,
-  maxFromStart: 2.0, // price multiple vs first seen: still early
-  maxPullback: 0.7, // from peak price
+  flowSlots: 600,
+  maxFromStart: 3.0, // price multiple vs first seen: still early
+  maxPullback: 0.1, // from peak price: enter near highs, not falling knives
   maxBuySol: 0.1,
   minBuySol: 0.02,
   buySlippageBps: 600,
   sellSlippageBps: 1000,
-  takeProfit: 0.45,
+  takeProfit: 0.3,
   stopLoss: -0.14,
-  trailArm: 0.5,
-  trailDrop: 0.06,
-  timeStopSlots: 4800,
-  hardHoldSlots: 9600,
-  decayMom: -9,
+  trailArm: 0.1,
+  trailDrop: 0.15,
+  timeStopSlots: 2400,
+  hardHoldSlots: 20000,
+  decayMom: -0.04,
 };
 
 type Curve = {
